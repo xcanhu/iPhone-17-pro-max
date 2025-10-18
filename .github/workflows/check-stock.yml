@@ -1,0 +1,34 @@
+name: iPhone Stock Checker
+
+on:
+  schedule:
+    # 每5分钟运行一次（使用随机延迟来避开 GitHub 限制）
+    - cron: '*/5 * * * *'
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  check-stock:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Random delay (300-480s)
+        run: |
+          # 随机延迟 300-480 秒（5-8分钟）
+          DELAY=$((300 + RANDOM % 181))
+          echo "等待 $DELAY 秒后执行..."
+          echo "预计执行时间: $(date -d "+${DELAY} seconds" '+%Y-%m-%d %H:%M:%S' 2>/dev/null || date)"
+          sleep $DELAY
+
+      - name: Check iPhone stock
+        env:
+          APPLE_COOKIE: ${{ secrets.APPLE_COOKIE }}
+          WECHAT_PUSH_KEY: ${{ secrets.WECHAT_PUSH_KEY }}
+        run: node check_stock.js

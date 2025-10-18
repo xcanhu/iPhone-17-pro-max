@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(curl:*)",
+      "Bash(move /Y \"c:\\Users\\xingc\\Desktop\\ipone17pm\\check_stock_new.js\" \"c:\\Users\\xingc\\Desktop\\ipone17pm\\check_stock.js\")",
+      "Bash(cat:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
